@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Проверка второго фактора</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+</head>
+<body class="bg-light">
+    <!--/*@thymesVar id="message" type="ru.castroy10.spring2fa.model.dto.MessageDto"*/-->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <div th:if="${message}"
+                             class="alert alert-danger text-center"
+                             role="alert">
+                            <span th:text="${message.text}"></span>
+                            <span th:if="${message.attempt != null}" th:text="' Попыток осталось: ' + ${message.attempt}"></span>
+                        </div>
+                        <h4 class="card-title text-center mb-4">Подтверждение входа</h4>
+                        <form th:action="@{/verify2fa}" method="post">
+                            <div class="mb-3">
+                                <label for="code" class="form-label">Введите PIN-код:</label>
+                                <input type="text" class="form-control" id="code" name="code" 
+                                       placeholder="Введите код" required autofocus autocomplete="one-time-code">
+                                <div class="form-text">Мы отправили код на вашу почту.</div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Проверить</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

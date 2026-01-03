@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: spring-2fa
+  data:
+    redis:
+      host: localhost
+      port: 6379
+pin:
+  timeout: 1m
+  max_attempt: 3
+  length: 4
